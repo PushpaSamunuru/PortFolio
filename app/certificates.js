@@ -5,7 +5,6 @@ const credentialTypes = {
   course: 'Course Completion Certificate',
   microsoftLearn: 'Microsoft Learn Achievement',
   googleSkills: 'Google Skills Badge',
-  employer: 'Employer-issued Credential',
 };
 
 const certificates = [
@@ -58,10 +57,15 @@ const certificates = [
     verificationUrl: 'https://partner.skills.google/public_profiles/9fe85e82-5035-4fca-be6f-74dfec96ebe8/badges/7890964',
   },
   {
-    title: 'Wipro Credential',
-    issuer: 'Wipro',
-    type: 'employer',
-    verificationUrl: 'https://cert.diceid.com/wic/cid/T9E5a5',
+    title: 'Artificial Intelligence Foundations: Machine Learning',
+    issuer: 'LinkedIn Learning',
+    type: 'course',
+    completionDate: 'Jan 3, 2026',
+    skills: ['Machine Learning', 'Artificial Intelligence (AI)', 'Artificial Intelligence Foundations'],
+    image: '/certificates/linkedin-ml-foundations.webp',
+    imageAlt: 'LinkedIn Learning certificate of completion for Artificial Intelligence Foundations: Machine Learning',
+    imageLayout: 'wide',
+    verificationUrl: 'https://www.linkedin.com/learning/certificates/718eb1552e4cfce9c58b1ed18f72653faded13d57b88b34193eb0d1fdab31d3a',
   },
 ];
 
