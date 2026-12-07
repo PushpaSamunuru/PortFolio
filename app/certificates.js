@@ -2,6 +2,7 @@ const credentialTypes = {
   professional: 'Professional Certification',
   course: 'Course Completion Certificate',
   microsoftLearn: 'Microsoft Learn Achievement',
+  googleSkills: 'Google Skills Badge',
 };
 
 const certificates = [
@@ -17,18 +18,32 @@ const certificates = [
     issuer: 'Anthropic Claude Academy',
     type: 'course',
     skills: ['MCP sampling', 'Notifications', 'Roots'],
+    verificationUrl: 'https://academy.claude.com/verify/e8dd666888e939298b48d52383bf6456',
   },
   {
-    title: 'Foundry SDK module',
+    title: 'Develop an AI app with the Microsoft Foundry SDK',
     issuer: 'Microsoft Learn',
     type: 'microsoftLearn',
+    completionDate: 'Dec 5, 2026',
     skills: ['Microsoft Foundry SDK'],
+    verificationUrl: 'https://learn.microsoft.com/en-us/users/pushpasamunuru-7995/achievements/hvfpssn8',
   },
   {
     title: 'Integrate MCP Tools with Azure AI Agents',
     issuer: 'Microsoft Learn',
     type: 'microsoftLearn',
+    completionDate: 'Dec 5, 2026',
     skills: ['MCP tool discovery', 'Azure AI agents', 'Tool integration'],
+    verificationUrl: 'https://learn.microsoft.com/en-us/users/pushpasamunuru-7995/achievements/b3snvbmd',
+  },
+  {
+    title: 'Modernize Infrastructure and Applications with Google Cloud',
+    issuer: 'Google Skills for Partners',
+    type: 'googleSkills',
+    completionDate: 'Jan 29, 2024',
+    skills: ['Google Cloud', 'Infrastructure and application modernization'],
+    image: 'https://cdn.qwiklabs.com/iD3hmJGabeScQhGo7FHPkdJP9FNqcBawb7YNq9dysME%3D',
+    verificationUrl: 'https://partner.skills.google/public_profiles/9fe85e82-5035-4fca-be6f-74dfec96ebe8/badges/7890964',
   },
 ];
 
@@ -37,7 +52,7 @@ export function CertificateCard({ credential }) {
 
   return (
     <article className="flex min-w-0 flex-col rounded-xl border border-white/10 bg-[#17142b] p-6">
-      {image && <img src={image} alt={`${title} certificate`} loading="lazy" className="mb-5 w-full rounded-lg object-contain" />}
+      {image && <img src={image} alt="" loading="lazy" className="mb-5 h-28 w-28 object-contain" />}
       <p className="mb-2 text-sm font-medium text-violet-300">{credentialTypes[type]}</p>
       <h3 className="text-xl font-semibold text-white">{title}</h3>
       <p className="mt-2 text-slate-300">{issuer}</p>
@@ -54,7 +69,7 @@ export function CertificateCard({ credential }) {
       {verificationUrl && (
         <div className="mt-auto pt-5">
           <a href={verificationUrl} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-lg border border-violet-400/50 px-4 py-2 text-sm font-semibold text-violet-200 hover:bg-white/5">
-            Verify certificate ↗
+            View credential ↗
           </a>
         </div>
       )}
