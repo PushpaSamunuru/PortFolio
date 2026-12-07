@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { professionalTitle } from "./profile";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Pushpa Samunuru | AI & ML Engineer",
-  description: "Portfolio of Pushpa Samunuru showcasing AI, machine learning, software engineering, and automation projects.",
+  title: `Pushpa Samunuru | ${professionalTitle}`,
+  description: "Portfolio of Pushpa Samunuru showcasing machine learning, generative AI, agentic AI, and workflow automation projects.",
 };
 
 export default function RootLayout({ children }) {

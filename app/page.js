@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Certificates from './certificates';
+import { documents, professionalTitle } from './profile';
 
 const skillGroups = [
   { category: 'Languages & Development', skills: ['Python', 'SQL', 'TypeScript / JavaScript', 'C# / .NET', 'React / Angular'] },
@@ -53,6 +55,7 @@ const nav = [
   ['Skills', '#skills'],
   ['Projects', '#projects'],
   ['Education', '#education'],
+  ['Certificates', '#certificates'],
   ['Contact', '#contact'],
 ];
 
@@ -74,7 +77,7 @@ export default function Portfolio() {
       <nav className="sticky top-0 z-50 border-b border-white/10 bg-[#0b0a16]/95 backdrop-blur-lg">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
           <a href="#home" className="text-xl font-bold tracking-tight text-white">PUSHPA<span className="text-violet-400">.</span></a>
-          <div className="hidden items-center gap-8 text-sm md:flex">
+          <div className="hidden items-center gap-4 text-sm md:flex lg:gap-8">
             {nav.map(([label, href]) => (
               <a key={href} href={href} className="text-slate-300 transition hover:text-violet-300">{label}</a>
             ))}
@@ -93,12 +96,12 @@ export default function Portfolio() {
       <section id="home" className="flex min-h-[75vh] scroll-mt-24 items-center px-6 py-24">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1fr)_350px]">
           <div>
-          <p className="mb-6 text-sm font-semibold uppercase tracking-[0.22em] text-violet-300">AI & Machine Learning Engineer</p>
+          <p className="mb-6 text-sm font-semibold uppercase tracking-[0.22em] text-violet-300">{professionalTitle}</p>
           <h1 className="mb-7 max-w-4xl text-5xl font-bold tracking-tight sm:text-7xl lg:text-8xl">
             Hi, I'm <span className="text-violet-300">Pushpa Samunuru.</span>
           </h1>
-          <p className="mb-5 max-w-2xl text-xl leading-relaxed text-slate-200 sm:text-2xl">Building intelligent systems and practical software solutions.</p>
-          <p className="mb-9 max-w-2xl leading-8 text-slate-400">I work with Python, machine learning, AI applications, and automation to solve real-world problems.</p>
+          <p className="mb-5 max-w-2xl text-xl leading-relaxed text-slate-200 sm:text-2xl">Building machine learning systems, generative AI applications, and agent workflows.</p>
+          <p className="mb-9 max-w-2xl leading-8 text-slate-400">I use Python, APIs, and automation to turn AI prototypes into reliable applications.</p>
           <div className="flex flex-wrap gap-4">
             <a href="#projects" className="rounded-lg bg-violet-600 px-6 py-3 font-semibold text-white transition hover:bg-violet-500">Explore Projects</a>
             <a href="#contact" className="rounded-lg border border-violet-400/50 px-6 py-3 font-semibold text-violet-200 transition hover:bg-white/5">Contact Me</a>
@@ -107,6 +110,9 @@ export default function Portfolio() {
                 Preview Resume
               </button>
             </div>
+            <a href={documents.coverLetter.href} download={documents.coverLetter.filename} className="rounded-lg border border-white/20 bg-white/5 px-6 py-3 font-semibold text-slate-200 transition hover:border-violet-400/50 hover:bg-white/10">
+              Download Cover Letter
+            </a>
           </div>
           </div>
           <div className="mx-auto w-full max-w-[350px] lg:mx-0">
@@ -120,7 +126,7 @@ export default function Portfolio() {
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-violet-300">Introduction</p>
           <h2 className="mb-7 text-3xl font-bold sm:text-4xl">About Me</h2>
           <p className="max-w-3xl text-lg leading-9 text-slate-300">
-            I'm a software engineer with experience in enterprise application development, IT operations, and workflow automation. I work with Python, web technologies, and machine learning tools to build practical solutions. My AI projects include document intelligence, support ticket classification, and healthcare workflow applications. I enjoy turning complex problems into reliable, user-focused software.
+            I'm an AI and machine learning engineer with a background in enterprise software, IT operations, and workflow automation. My work includes LLM-powered transcription and summarization, document intelligence, and support ticket classification. My current focus is generative AI and agentic AI, including tool integration and checks that flag unreliable AI outputs for human review.
           </p>
         </div>
       </section>
@@ -218,6 +224,8 @@ export default function Portfolio() {
         </div>
       </section>
 
+      <Certificates />
+
       <section id="contact" className="scroll-mt-24 px-6 py-20">
         <div className="mx-auto max-w-6xl">
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-violet-300">Get in Touch</p>
@@ -237,7 +245,7 @@ export default function Portfolio() {
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6">
               <h2 id="resume-dialog-title" className="text-lg font-semibold text-white">Resume Preview</h2>
               <div className="flex items-center gap-3">
-                <a href="/PUSHPA_SAMUNURU.pdf" download="Pushpa_Samunuru_Resume.pdf" className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-violet-500">
+                <a href={documents.resume.href} download={documents.resume.filename} className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-violet-500">
                   Download Resume
                 </a>
                 <button type="button" autoFocus onClick={() => setResumeOpen(false)} aria-label="Close resume preview" className="rounded-lg border border-white/20 px-3 py-2 text-sm text-slate-100 transition hover:bg-white/10">
@@ -245,9 +253,9 @@ export default function Portfolio() {
                 </button>
               </div>
             </div>
-            <iframe src="/PUSHPA_SAMUNURU.pdf#toolbar=0" title="Pushpa Samunuru Resume PDF Preview" className="min-h-0 w-full flex-1 bg-white" />
+            <iframe src={`${documents.resume.href}#toolbar=0`} title="Pushpa Samunuru Resume PDF Preview" className="min-h-0 w-full flex-1 bg-white" />
             <p className="px-4 py-2 text-center text-xs text-slate-400">
-              If the preview is unavailable in your browser, <a href="/PUSHPA_SAMUNURU.pdf" target="_blank" rel="noopener noreferrer" className="text-violet-300 underline">open the PDF in a new tab</a>.
+              If the preview is unavailable in your browser, <a href={documents.resume.href} target="_blank" rel="noopener noreferrer" className="text-violet-300 underline">open the PDF in a new tab</a>.
             </p>
           </div>
         </div>
