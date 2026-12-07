@@ -215,11 +215,19 @@ export default function Portfolio() {
         <div className="mx-auto max-w-6xl">
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-violet-300">Academic Background</p>
           <h2 className="mb-9 text-3xl font-bold sm:text-4xl">Education</h2>
-          <div className="max-w-3xl rounded-xl border border-white/10 bg-white/[0.035] p-7">
-            <p className="mb-2 text-sm font-medium text-violet-300">2024 – 2026</p>
-            <h3 className="text-xl font-semibold text-white">Master of Science in Computer Science</h3>
-            <p className="mt-2 text-slate-200">Florida Atlantic University</p>
-            <p className="mt-4 text-sm text-slate-400">GPA: 3.96 / 4.00 · Graduated 2026</p>
+          <div className="grid gap-4 md:grid-cols-2">
+            <article className="rounded-xl border border-white/10 bg-white/[0.035] p-7">
+              <p className="mb-2 text-sm font-medium text-violet-300">2024 – 2026</p>
+              <h3 className="text-xl font-semibold text-white">Master of Science in Computer Science</h3>
+              <p className="mt-2 text-slate-200">Florida Atlantic University</p>
+              <p className="mt-4 text-sm text-slate-400">GPA: 3.96 / 4.00 · Graduated 2026</p>
+            </article>
+            <article className="rounded-xl border border-white/10 bg-white/[0.035] p-7">
+              <p className="mb-2 text-sm font-medium text-violet-300">Jun 2018 – Jul 2022</p>
+              <h3 className="text-xl font-semibold text-white">Bachelor of Technology in Computer Science &amp; Engineering</h3>
+              <p className="mt-2 text-slate-200">Jawaharlal Nehru Technological University, Anantapur (JNTUA)</p>
+              <p className="mt-4 text-sm text-slate-400">CGPA: 8.2 / 10 · First Class with Distinction</p>
+            </article>
           </div>
         </div>
       </section>
