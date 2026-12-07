@@ -15,7 +15,6 @@ const certificates = [
     completionDate: 'Dec 5, 2026',
     image: '/certificates/claude-introduction-mcp.webp',
     imageAlt: 'Claude Academy completion badge for Introduction to Model Context Protocol, issued to Pushpa Samunuru on December 5, 2026',
-    imageLayout: 'wide',
     skills: ['MCP clients and servers', 'Python SDK', 'Tools, resources, and prompts'],
     verificationUrl: 'https://academy.claude.com/verify/323e11b29946c1021a76f168bcfff4b7',
   },
@@ -25,7 +24,6 @@ const certificates = [
     type: 'course',
     image: 'https://academy.claude.com/og/courses/model-context-protocol-advanced-topics.png',
     imageAlt: 'Claude Academy course artwork for Model Context Protocol: Advanced topics',
-    imageLayout: 'wide',
     skills: ['MCP sampling', 'Notifications', 'Roots'],
     verificationUrl: 'https://academy.claude.com/verify/e8dd666888e939298b48d52383bf6456',
   },
@@ -64,20 +62,18 @@ const certificates = [
     skills: ['Machine Learning', 'Artificial Intelligence (AI)', 'Artificial Intelligence Foundations'],
     image: '/certificates/linkedin-ml-foundations.webp',
     imageAlt: 'LinkedIn Learning certificate of completion for Artificial Intelligence Foundations: Machine Learning',
-    imageLayout: 'wide',
     verificationUrl: 'https://www.linkedin.com/learning/certificates/718eb1552e4cfce9c58b1ed18f72653faded13d57b88b34193eb0d1fdab31d3a',
   },
 ];
 
 export function CertificateCard({ credential }) {
-  const { title, issuer, type, completionDate, skills, image, imageAlt, imageLayout, verificationUrl } = credential;
-  const wideImage = imageLayout === 'wide';
+  const { title, issuer, type, completionDate, skills, image, imageAlt, verificationUrl } = credential;
 
   return (
-    <article className="flex min-w-0 flex-col rounded-xl border border-white/10 bg-[#17142b] p-6">
-      <div className={wideImage ? "mb-5 flex aspect-[3/2] w-full items-center justify-center" : "mb-5 flex h-28 w-28 items-center justify-center"}>
+    <article className="flex min-w-0 flex-col rounded-xl border border-white/10 bg-[#17142b] p-5">
+      <div className="mb-4 flex h-24 w-40 max-w-full items-center">
         {image ? (
-          <img src={image} alt={imageAlt ?? ""} loading="lazy" className={wideImage ? "max-h-full max-w-full rounded-lg object-contain" : "h-full w-full object-contain"} />
+          <img src={image} alt={imageAlt ?? ""} loading="lazy" className="max-h-full max-w-full rounded-md object-contain" />
         ) : (
           <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/10 text-violet-300">
             <Award aria-hidden="true" size={32} />
@@ -110,10 +106,10 @@ export function CertificateCard({ credential }) {
 
 export default function Certificates() {
   return (
-    <section id="certificates" aria-labelledby="certificates-title" className="scroll-mt-24 border-y border-white/10 bg-[#100e20] px-6 py-20">
+    <section id="certificates" aria-labelledby="certificates-title" className="scroll-mt-24 border-y border-white/10 bg-[#100e20] px-6 py-14">
       <div className="mx-auto max-w-6xl">
-        <h2 id="certificates-title" className="mb-9 text-3xl font-bold sm:text-4xl">Certificates</h2>
-        <div className="grid gap-5 md:grid-cols-2">
+        <h2 id="certificates-title" className="mb-7 text-3xl font-bold sm:text-4xl">Certificates</h2>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {certificates.map(credential => <CertificateCard key={credential.title} credential={credential} />)}
         </div>
       </div>
