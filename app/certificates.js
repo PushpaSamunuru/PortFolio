@@ -5,7 +5,6 @@ const credentialTypes = {
   course: 'Course Completion Certificate',
   microsoftLearn: 'Microsoft Learn Achievement',
   googleSkills: 'Google Skills Badge',
-  employer: 'Employer-issued Credential',
 };
 
 const certificates = [
@@ -13,6 +12,10 @@ const certificates = [
     title: 'Introduction to Model Context Protocol',
     issuer: 'Anthropic Claude Academy',
     type: 'course',
+    completionDate: 'Dec 5, 2026',
+    image: '/certificates/claude-introduction-mcp.webp',
+    imageAlt: 'Claude Academy completion badge for Introduction to Model Context Protocol, issued to Pushpa Samunuru on December 5, 2026',
+    imageLayout: 'wide',
     skills: ['MCP clients and servers', 'Python SDK', 'Tools, resources, and prompts'],
     verificationUrl: 'https://academy.claude.com/verify/323e11b29946c1021a76f168bcfff4b7',
   },
@@ -20,6 +23,9 @@ const certificates = [
     title: 'Model Context Protocol: Advanced topics',
     issuer: 'Anthropic Claude Academy',
     type: 'course',
+    image: 'https://academy.claude.com/og/courses/model-context-protocol-advanced-topics.png',
+    imageAlt: 'Claude Academy course artwork for Model Context Protocol: Advanced topics',
+    imageLayout: 'wide',
     skills: ['MCP sampling', 'Notifications', 'Roots'],
     verificationUrl: 'https://academy.claude.com/verify/e8dd666888e939298b48d52383bf6456',
   },
@@ -51,21 +57,27 @@ const certificates = [
     verificationUrl: 'https://partner.skills.google/public_profiles/9fe85e82-5035-4fca-be6f-74dfec96ebe8/badges/7890964',
   },
   {
-    title: 'Wipro Credential',
-    issuer: 'Wipro',
-    type: 'employer',
-    verificationUrl: 'https://cert.diceid.com/wic/cid/T9E5a5',
+    title: 'Artificial Intelligence Foundations: Machine Learning',
+    issuer: 'LinkedIn Learning',
+    type: 'course',
+    completionDate: 'Jan 3, 2026',
+    skills: ['Machine Learning', 'Artificial Intelligence (AI)', 'Artificial Intelligence Foundations'],
+    image: '/certificates/linkedin-ml-foundations.webp',
+    imageAlt: 'LinkedIn Learning certificate of completion for Artificial Intelligence Foundations: Machine Learning',
+    imageLayout: 'wide',
+    verificationUrl: 'https://www.linkedin.com/learning/certificates/718eb1552e4cfce9c58b1ed18f72653faded13d57b88b34193eb0d1fdab31d3a',
   },
 ];
 
 export function CertificateCard({ credential }) {
-  const { title, issuer, type, completionDate, skills, image, verificationUrl } = credential;
+  const { title, issuer, type, completionDate, skills, image, imageAlt, imageLayout, verificationUrl } = credential;
+  const wideImage = imageLayout === 'wide';
 
   return (
     <article className="flex min-w-0 flex-col rounded-xl border border-white/10 bg-[#17142b] p-6">
-      <div className="mb-5 flex h-28 w-28 items-center justify-center">
+      <div className={wideImage ? "mb-5 flex aspect-[3/2] w-full items-center justify-center" : "mb-5 flex h-28 w-28 items-center justify-center"}>
         {image ? (
-          <img src={image} alt="" width={112} height={112} loading="lazy" className="h-full w-full object-contain" />
+          <img src={image} alt={imageAlt ?? ""} loading="lazy" className={wideImage ? "max-h-full max-w-full rounded-lg object-contain" : "h-full w-full object-contain"} />
         ) : (
           <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/10 text-violet-300">
             <Award aria-hidden="true" size={32} />
