@@ -1,8 +1,11 @@
+import { Award } from 'lucide-react';
+
 const credentialTypes = {
   professional: 'Professional Certification',
   course: 'Course Completion Certificate',
   microsoftLearn: 'Microsoft Learn Achievement',
   googleSkills: 'Google Skills Badge',
+  employer: 'Employer-issued Credential',
 };
 
 const certificates = [
@@ -24,6 +27,7 @@ const certificates = [
     title: 'Develop an AI app with the Microsoft Foundry SDK',
     issuer: 'Microsoft Learn',
     type: 'microsoftLearn',
+    image: 'https://learn.microsoft.com/learn/achievements/generic-badge.svg',
     completionDate: 'Dec 5, 2026',
     skills: ['Microsoft Foundry SDK'],
     verificationUrl: 'https://learn.microsoft.com/en-us/users/pushpasamunuru-7995/achievements/hvfpssn8',
@@ -32,6 +36,7 @@ const certificates = [
     title: 'Integrate MCP Tools with Azure AI Agents',
     issuer: 'Microsoft Learn',
     type: 'microsoftLearn',
+    image: 'https://learn.microsoft.com/learn/achievements/generic-badge.svg',
     completionDate: 'Dec 5, 2026',
     skills: ['MCP tool discovery', 'Azure AI agents', 'Tool integration'],
     verificationUrl: 'https://learn.microsoft.com/en-us/users/pushpasamunuru-7995/achievements/b3snvbmd',
@@ -45,6 +50,12 @@ const certificates = [
     image: 'https://cdn.qwiklabs.com/iD3hmJGabeScQhGo7FHPkdJP9FNqcBawb7YNq9dysME%3D',
     verificationUrl: 'https://partner.skills.google/public_profiles/9fe85e82-5035-4fca-be6f-74dfec96ebe8/badges/7890964',
   },
+  {
+    title: 'Wipro Credential',
+    issuer: 'Wipro',
+    type: 'employer',
+    verificationUrl: 'https://cert.diceid.com/wic/cid/T9E5a5',
+  },
 ];
 
 export function CertificateCard({ credential }) {
@@ -52,7 +63,15 @@ export function CertificateCard({ credential }) {
 
   return (
     <article className="flex min-w-0 flex-col rounded-xl border border-white/10 bg-[#17142b] p-6">
-      {image && <img src={image} alt="" loading="lazy" className="mb-5 h-28 w-28 object-contain" />}
+      <div className="mb-5 flex h-28 w-28 items-center justify-center">
+        {image ? (
+          <img src={image} alt="" width={112} height={112} loading="lazy" className="h-full w-full object-contain" />
+        ) : (
+          <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/10 text-violet-300">
+            <Award aria-hidden="true" size={32} />
+          </div>
+        )}
+      </div>
       <p className="mb-2 text-sm font-medium text-violet-300">{credentialTypes[type]}</p>
       <h3 className="text-xl font-semibold text-white">{title}</h3>
       <p className="mt-2 text-slate-300">{issuer}</p>
