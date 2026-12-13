@@ -9,24 +9,37 @@ const credentialTypes = {
 
 const certificates = [
   {
-    title: 'Introduction to Model Context Protocol',
-    issuer: 'Anthropic Claude Academy',
+    title: 'Claude Academy',
+    issuer: 'Anthropic',
     type: 'course',
-    completionDate: 'Dec 5, 2026',
-    image: '/certificates/claude-introduction-mcp.webp',
-    imageAlt: 'Claude Academy completion badge for Introduction to Model Context Protocol, issued to Pushpa Samunuru on December 5, 2026',
-    skills: ['MCP clients and servers', 'Python SDK', 'Tools, resources, and prompts'],
-    verificationUrl: 'https://academy.claude.com/verify/323e11b29946c1021a76f168bcfff4b7',
+    skills: ['Claude API', 'Claude Code', 'AI agents', 'MCP'],
+    credentials: [
+  {
+    "title": "Building with the Claude API",
+    "completionDate": "Dec 12, 2026",
+    "verificationUrl": "https://academy.claude.com/verify/b64aa5ab03272b3a89f9f2322d9088eb"
   },
   {
-    title: 'Model Context Protocol: Advanced topics',
-    issuer: 'Anthropic Claude Academy',
-    type: 'course',
-    completionDate: 'Dec 6, 2026',
-    image: '/certificates/claude-advanced-mcp.webp',
-    imageAlt: 'Claude Academy completion badge for Model Context Protocol: Advanced topics, issued to Pushpa Samunuru on December 6, 2026',
-    skills: ['MCP sampling', 'Notifications', 'Roots'],
-    verificationUrl: 'https://academy.claude.com/verify/e8dd666888e939298b48d52383bf6456',
+    "title": "Claude Code 101",
+    "completionDate": "Dec 11, 2026",
+    "verificationUrl": "https://academy.claude.com/verify/c810006b4865f7a71e30985115870710"
+  },
+  {
+    "title": "Claude 101",
+    "completionDate": "Dec 11, 2026",
+    "verificationUrl": "https://academy.claude.com/verify/909d8c42c4ba961fec8610f75d104ecc"
+  },
+  {
+    "title": "Model Context Protocol: Advanced topics",
+    "completionDate": "Dec 6, 2026",
+    "verificationUrl": "https://academy.claude.com/verify/e8dd666888e939298b48d52383bf6456"
+  },
+  {
+    "title": "Introduction to Model Context Protocol",
+    "completionDate": "Dec 5, 2026",
+    "verificationUrl": "https://academy.claude.com/verify/323e11b29946c1021a76f168bcfff4b7"
+  }
+],
   },
   {
     title: 'Develop an AI app with the Microsoft Foundry SDK',
@@ -93,6 +106,22 @@ export function CertificateCard({ credential }) {
             </li>
           ))}
         </ul>
+      )}
+      {credential.credentials?.length > 0 && (
+        <details className="mt-auto pt-5">
+          <summary className="cursor-pointer rounded-lg border border-violet-400/50 px-4 py-2 text-sm font-semibold text-violet-200 hover:bg-white/5">
+            View all {credential.credentials.length} credentials
+          </summary>
+          <ul className="mt-3 space-y-3">
+            {credential.credentials.map(item => (
+              <li key={item.verificationUrl} className="border-t border-white/10 pt-3">
+                <p className="text-sm font-medium text-white">{item.title}</p>
+                <p className="mt-1 text-xs text-slate-400">{item.completionDate}</p>
+                <a href={item.verificationUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-sm text-violet-300 hover:underline" aria-label={`Verify ${item.title}`}>View credential ↗</a>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
       {verificationUrl && (
         <div className="mt-auto pt-5">
