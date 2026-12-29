@@ -14,9 +14,10 @@ const skillGroups = [
 const projects = [
   {
     title: 'CareGuard AI',
-    description: 'Rule-based healthcare call-summary verification prototype that flags selected unsupported symptom claims, contradictions, category mismatches, and uncertain summaries for human review.',
-    stack: 'Python · FastAPI · Pydantic · Pytest · REST API',
+    description: 'Healthcare call-summary verification prototype combining deterministic rules and offline MiniLM retrieval with DeBERTa NLI. Batch review dashboards, evidence inspection, Docker and monitoring. On a 240-case developer-authored synthetic benchmark, hybrid verification achieved 81.25% accuracy, 94.17% recall and 0.834 F1; 138 automated tests passed. Not clinically validated.',
+    stack: 'Python · FastAPI · PyTorch · Transformers · Docker · Prometheus · GitHub Actions',
     github: 'https://github.com/PushpaSamunuru/careguard-ai',
+    release: 'https://github.com/PushpaSamunuru/careguard-ai/releases/tag/v1.0.0',
   },
   {
     title: 'CarePilot AI',
@@ -199,6 +200,11 @@ export default function Portfolio() {
                   <a href={project.github} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-violet-400/50 px-4 py-2 text-sm font-semibold text-violet-200 hover:bg-white/5">
                     View on GitHub ↗
                   </a>
+                  {project.release && (
+                    <a href={project.release} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-violet-400/50 px-4 py-2 text-sm font-semibold text-violet-200 hover:bg-white/5">
+                      Release v1.0.0 ↗
+                    </a>
+                  )}
                   {project.demo && (
                     <a href={project.demo} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-500">
                       Live Demo ↗
