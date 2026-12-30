@@ -18,6 +18,29 @@ const projects = [
     stack: 'Python · FastAPI · PyTorch · Transformers · Docker · Prometheus · GitHub Actions',
     github: 'https://github.com/PushpaSamunuru/careguard-ai',
     release: 'https://github.com/PushpaSamunuru/careguard-ai/releases/tag/v1.0.0',
+    demo: 'https://careguard-ai-3ibv.onrender.com/dashboard',
+  },
+  {
+    title: 'PredictOps AI',
+    description: 'Predictive maintenance and MLOps portfolio system with engineered sensor features, tuned model selection, MLflow experiment tracking, FastAPI inference, delayed-label feedback and feature/concept drift monitoring. On 1,200 held-out synthetic records, the selected model achieved 0.874 ROC-AUC and 0.611 average precision; 28 automated tests passed. Not validated for industrial decisions.',
+    stack: 'Python · Scikit-learn · Pandas · MLflow · FastAPI · SQLite · Docker · GitHub Actions',
+    github: 'https://github.com/PushpaSamunuru/PredictOps-AI',
+    demo: 'https://predictops-ai-hyiv.onrender.com',
+  },
+  {
+    title: 'DocuMind AI',
+
+    description: 'Local-first PDF intelligence with FAISS or PostgreSQL/pgvector hybrid retrieval, MiniLM reranking, Redis caching and page citations. The hosted lightweight demo supports document retrieval; the full Gemma 3 / Ollama generation stack runs locally. Use non-sensitive demo documents.',
+    stack: 'Python · Streamlit · Ollama · FAISS · pgvector · Redis',
+    github: 'https://github.com/PushpaSamunuru/DocuMind-AI',
+    demo: 'https://documind-ai-pc8o.onrender.com',
+  },
+  {
+    title: 'ModelForge AI',
+    description: 'Reproducible fine-tuning and inference optimization lab for a 135M-parameter language model. CPU LoRA improved accuracy from 16% to 34% on 100 held-out synthetic support tickets; dynamic INT8 reduced serialized model-state size by 53.9% with a quality trade-off. GPU QLoRA is implemented but not yet verified.',
+    stack: 'Python · PyTorch · Hugging Face Transformers · PEFT · LoRA / QLoRA · ONNX · Docker',
+    github: 'https://github.com/PushpaSamunuru/modelforge-ai',
+    demo: 'https://modelforge-ai-y4wu.onrender.com',
   },
   {
     title: 'CarePilot AI',
@@ -26,13 +49,6 @@ const projects = [
     stack: 'React · TypeScript · Tailwind CSS · jsPDF',
     github: 'https://github.com/PushpaSamunuru/carepilot-ai',
     demo: 'https://ai-carepilot.netlify.app/',
-  },
-  {
-    title: 'DocuMind AI',
-
-    description: 'Privacy-first document intelligence app to chat with multiple PDFs using local AI, FAISS semantic search, and cited answers.',
-    stack: 'Python · Streamlit · Ollama · Gemma 3 · FAISS',
-    github: 'https://github.com/PushpaSamunuru/DocuMind-AI',
   },
   {
     title: 'AI Support Ticket Triage',
